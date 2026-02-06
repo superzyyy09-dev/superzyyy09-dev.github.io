@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentines</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body{
+margin:0;
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Segoe UI, sans-serif;
+background:linear-gradient(270deg,#ffc0cb,#ffd1dc,#ffe4ec);
+background-size:600% 600%;
+animation:bgMove 15s ease infinite;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+body::after{
+content:"";
+position:fixed;
+inset:0;
+background:radial-gradient(circle,transparent 60%,rgba(255,182,193,0.4));
+pointer-events:none;
+}
+
+h1{
+font-size:50px;
+color:white;
+text-shadow:0 0 25px #ff69b4,0 0 45px white;
+animation:pulse 2s infinite alternate;
+}
+@keyframes pulse{
+from{text-shadow:0 0 20px #ff69b4;}
+to{text-shadow:0 0 40px white;}
+}
+
+.container{position:relative;z-index:5;text-align:center;color:white;}
+
+.safe{font-size:95px;}
+input,button{
+padding:10px 20px;
+font-size:18px;
+border:none;
+border-radius:8px;
+margin-top:10px;
+}
+
+.envelope{
+display:none;
+font-size:110px;
+margin-top:20px;
+cursor:pointer;
+animation:shake 2s infinite;
+}
+@keyframes shake{
+0%,100%{transform:translateX(0);}
+25%{transform:translateX(-5px);}
+75%{transform:translateX(5px);}
+}
+
+.letter{
+display:none;
+width:90%;
+max-width:800px;
+height:70vh; 
+padding:25px 35px;
+border-radius:35px;
+font-family:'Dancing Script',cursive;
+font-size:20px;
+color:#444;
+background:white;
+box-shadow:0 0 100px rgba(255,105,180,0.9);
+line-height:1.5;
+overflow:auto;
+margin:0 auto; 
+}
+
+.letter p{
+opacity:0;
+transform:translateY(15px);
+transition:opacity 1s ease, transform 1s ease;
+margin-bottom:15px;
+}
+
+.magic{
+position:absolute;
+pointer-events:none;
+animation:rise linear infinite;
+z-index:1;
+}
+@keyframes rise{
+0%{transform:translateY(0) rotate(0);opacity:1;}
+100%{transform:translateY(-350px) rotate(360deg);opacity:0;}
+}
+
+.spark{
+position:absolute;
+width:4px;height:4px;
+border-radius:50%;
+background:white;
+box-shadow:0 0 10px #ff69b4;
+animation:twink 2s infinite;
+}
+@keyframes twink{50%{opacity:.2;transform:scale(2);}}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>Happy Valentines ❤️</h1>
+
+<div id="safeBox">
+<div class="safe">🔒</div>
+<p>Enter password</p>
+<input type="password" id="password"><br>
+<button onclick="checkPass()">Open</button>
+</div>
+
+<div class="envelope" id="envelope" onclick="openLetter()">✉️</div>
+
+<div class="letter" id="letter">
+<p>This might feel a little unexpected, maybe even a bit bold, but I wanted to be honest with you.</p>
+<p>We’ve only known each other for a short time, and we met in the most random way through a game. CODM wasn’t supposed to be the place where I’d meet someone who would catch my attention this much. But somehow, in between matches, chats, and laughs, you did.</p>
+<p>I don’t know how to fully explain it, but there’s something about you that really drew me in. The way you talk, the way you carry yourself, and honestly, how beautiful you are—it all stayed in my mind longer than I expected. I catch myself thinking about you even when I’m not playing, and smiling at the smallest memories of our conversations.</p>
+<p>I know this might sound fast since we just met, and I don’t want to rush anything or make you uncomfortable. I just felt like keeping this to myself would be unfair, because what I feel is genuine. I like you more than I thought I would, and sooner than I expected.</p>
+<p>I’m not asking for anything. I just wanted you to know that meeting you, even in a simple game, has already meant something to me. I’m really glad our paths crossed, and I hope we can keep talking, laughing, and getting to know each other more—not just as teammates, but as two people discovering something special.</p>
+<p>Take your time, no pressure at all. I just wanted to be real with you.</p>
+<p>❤️ Cycy</p>
+</div>
+</div>
+
+<script>
+startMagic();
+
+function checkPass(){
+if(password.value==="meanne"){
+safeBox.style.display="none";
+envelope.style.display="block";
+}else alert("Wrong password");
+}
+
+function openLetter(){
+envelope.style.transform="translateY(-90px)";
+letter.style.display="block";
+let paragraphs = letter.querySelectorAll("p");
+paragraphs.forEach((p, i) => {
+setTimeout(()=>{p.style.opacity=1; p.style.transform="translateY(0)";}, i*800);
+});
+}
+
+function startMagic(){
+setInterval(()=>{
+let m=document.createElement("div");
+m.className="magic";
+m.innerHTML=Math.random()>0.5?"🌸":"❤️";
+m.style.left=Math.random()*innerWidth+"px";
+m.style.fontSize=(18+Math.random()*28)+"px";
+m.style.animationDuration=(5+Math.random()*5)+"s";
+document.body.appendChild(m);
+setTimeout(()=>m.remove(),10000);
+},350);
+
+setInterval(()=>{
+let s=document.createElement("div");
+s.className="spark";
+s.style.left=Math.random()*innerWidth+"px";
+s.style.top=Math.random()*innerHeight+"px";
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),2000);
+},250);
+}
+</script>
+
+</body>
+</html>
